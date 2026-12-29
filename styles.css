@@ -705,6 +705,7 @@
 .coursebox .vitrina-ranking-stars {
     transform: scale(0.6);
     transform-origin: left;
+    z-index: 100;
 }
 
 #page-blocks-vitrina-detail .course-comments {
@@ -775,6 +776,18 @@
     border-bottom-color: var(--primary);
 }
 
+#vitrina-resultscol .block_vitrina-tabs {
+    border-bottom-color: transparent;
+}
+
+#vitrina-resultscol .block_vitrina-courseslist {
+    border-top-color: transparent;
+}
+
+#vitrina-resultscol .block_vitrina-tabs > .active {
+    border-bottom-color: #646464;
+}
+
 .block_vitrina-tabs .icon {
     margin-right: 0px;
 }
@@ -808,6 +821,14 @@
     border-color: #8d7e78;
     padding: 5px;
     font-size: medium;
+}
+
+#vitrina-resultscol .loadmore {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 3px;
+    color: #646464;
 }
 
 .block_vitrina-tabcontent .loadmore:hover {
@@ -910,6 +931,14 @@
     padding-right: 10px;
 }
 
+#page-blocks-vitrina-index #vitrina-filtercol {
+    background-color: #fff;
+}
+
+#page-blocks-vitrina-index #vitrina-resultscol {
+    background-color: rgba(230, 230, 230, 0.3);
+}
+
 #vitrina-resultscol {
     padding-left: 20px;
     width: 100%;
@@ -937,6 +966,38 @@
 
 .path-blocks-vitrina .filterfulltext button:hover {
     opacity: 0.8;
+}
+
+#vitrina-filtercol .filterfulltext,
+#vitrina-filtercol select.form-control {
+    border-radius: 6px;
+}
+
+#vitrina-filtercol .filterfulltext input {
+    padding: 5px 10px;
+    border-radius: 6px 0 0 6px;
+}
+
+#vitrina-filtercol .filterfulltext button {
+    border-radius: 0 6px 6px 0;
+}
+
+#vitrina-filtercol select.form-control {
+    font-size: 13.5px;
+    color: #000;
+}
+
+#vitrina-filtercol .filterfulltext input::placeholder {
+    font-size: 13.5px;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="categories"] > h5 {
+    font-size: 15px;
+    color: #000;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="categories"] .filter-option {
+    color: #000;
 }
 
 .path-blocks-vitrina .filtercontrol > h5 {
@@ -1035,6 +1096,25 @@
 .path-blocks-vitrina .filtercontrol .filteroptions .filter-optiongroup.haschilds > .filter-option label {
     flex: 1 1 auto;
     width: auto;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="categories"] .filter-optiongroup {
+    /* The shared template sets a per-node inline indent. */
+    padding-left: 0 !important;
+    max-width: none;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="categories"] .filter-optiongroup > .filteroptions {
+    margin-left: 2ch;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="categories"] .filter-option > label {
+    min-width: 0;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="categories"] .filter-option > .tree-toggle {
+    margin-right: 0;
+    color: #bcbcbc;
 }
 
 .vitrina-filter-closebutton,
@@ -1417,10 +1497,10 @@
 }
 
 .vitrina-line-controls .vitrina-line-arrow.vitrina-line-more-btn {
-    width: auto;
+    width: auto !important;
     min-width: 52px;
     border-radius: 16px;
-    padding: 0 12px;
+    padding: 0 12px !important;
     font-size: 14px;
     font-weight: normal;
 }
