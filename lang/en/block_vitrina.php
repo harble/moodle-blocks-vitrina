@@ -182,6 +182,7 @@ $string['sortbydefault_help'] = 'Choose the order in which the courses are displ
 $string['sortbycode'] = 'By code';
 $string['sortbyfinishdate'] = 'By finish date';
 $string['sortbystartdate'] = 'By start date';
+$string['sortbymeetingstart'] = 'Live courses first';
 $string['sortdefault'] = 'Course order';
 $string['sortdirection'] = 'Sort direction';
 $string['sortdirection_help'] = 'Choose the direction in which the courses are sorted.';

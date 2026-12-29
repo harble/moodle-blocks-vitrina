@@ -102,7 +102,7 @@ class controller {
     /**
      * @var array List of available sorts.
      */
-    public const COURSES_SORTS = ['default', 'alphabetically', 'startdate', 'finishdate', 'code'];
+    public const COURSES_SORTS = ['default', 'alphabetically', 'startdate', 'finishdate', 'code', 'meetingstart'];
 
     /**
      * @var array List of available types in custom fields to filter.
@@ -1609,6 +1609,34 @@ class controller {
                     $sortby = "cfd_code.value $sortdirection";
                 } else {
                     // If code field not configured, use default sort
+                    $sortby = "c.sortorder $sortdirection";
+                }
+                break;
+            case 'meetingstart':
+                // Promote courses with an upcoming or in-progress Zoom meeting to the top.
+                // Both groups are then ordered by the default course order.
+                $zoommoduleid = null;
+                if (file_exists($CFG->dirroot . '/mod/zoom/version.php')) {
+                    $zoommoduleid = (int)$DB->get_field('modules', 'id', ['name' => 'zoom']);
+                }
+
+                if ($zoommoduleid) {
+                    $params['meetingnow'] = time();
+                    $params['zoommoduleid'] = $zoommoduleid;
+
+                    $joincustomfields .= " LEFT JOIN (
+                        SELECT cmz.course AS courseid, MIN(e.timestart) AS meetingstart
+                          FROM {course_modules} cmz
+                          JOIN {zoom} z ON z.id = cmz.instance
+                          JOIN {event} e ON e.modulename = 'zoom' AND e.instance = z.id
+                                       AND (e.timestart + e.timeduration) >= :meetingnow
+                         WHERE cmz.module = :zoommoduleid AND cmz.visible = 1
+                         GROUP BY cmz.course
+                    ) ms ON ms.courseid = c.id";
+
+                    $specialfields = ", CASE WHEN ms.meetingstart IS NULL THEN 1 ELSE 0 END AS meetingnull";
+                    $sortby = "meetingnull ASC, c.sortorder $sortdirection";
+                } else {
                     $sortby = "c.sortorder $sortdirection";
                 }
                 break;
