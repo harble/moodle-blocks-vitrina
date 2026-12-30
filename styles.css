@@ -220,6 +220,8 @@
 .block_vitrina-courseslist .coursebox .vitrina-course-type-icon .icon {
     margin: 0;
     font-size: 130%;
+    position: relative;
+    z-index: 100;
 }
 
 .block_vitrina-courseslist .coursebox .course_description {
