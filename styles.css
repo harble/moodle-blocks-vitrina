@@ -1584,3 +1584,11 @@
 .filtercontrol[data-key="categories"] .filter-optiongroup > .filter-option.vitrina-node-ancestor > label {
     color: #0d6efd;
 }
+
+.block-vitrina-catalog-subtitle {
+    margin-left: 1.06rem;
+    font-size: 0.667em;
+    font-weight: normal;
+    color: #6c757d;
+    vertical-align: text-bottom;
+}

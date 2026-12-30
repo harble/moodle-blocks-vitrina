@@ -95,6 +95,35 @@ function loadStrings() {
 }
 // End of Load strings.
 
+/**
+ * Update the subtitle shown next to the page heading ("课程目录") with the
+ * full path of the selected category node. An empty path hides the subtitle.
+ *
+ * @param {string} path Full path of the selected category (e.g. "Parent / Child").
+ */
+function updateCatalogSubtitle(path) {
+    var $heading = $('#page-header .page-header-headings h1');
+    if (!$heading.length) {
+        $heading = $('#page-header h1, #page-header h2').first();
+    }
+
+    if (!$heading.length) {
+        return;
+    }
+
+    var $subtitle = $heading.find('.block-vitrina-catalog-subtitle');
+
+    if (path) {
+        if (!$subtitle.length) {
+            $subtitle = $('<span>').addClass('block-vitrina-catalog-subtitle');
+            $heading.append($subtitle);
+        }
+        $subtitle.text(path);
+    } else if ($subtitle.length) {
+        $subtitle.remove();
+    }
+}
+
 // Guard to bind the course actions menus only once.
 var courseActionsMenusBound = false;
 
@@ -1173,6 +1202,7 @@ export const filters = (uniqueid, selectedfilters = []) => {
                 $categoryControl.find('.filter-option')
                     .removeClass('vitrina-node-selected vitrina-node-ancestor');
             }
+            updateCatalogSubtitle('');
         }
 
         if (!loading) {
@@ -1334,6 +1364,19 @@ export const filters = (uniqueid, selectedfilters = []) => {
                     .find('> .filter-option .tree-toggle');
                 $icon.removeClass('fa-plus-circle').addClass('fa-minus-circle');
 
+                // Build the full path of the selected node (root to leaf) from
+                // the visible tree labels and show it as the heading subtitle.
+                var pathParts = [];
+                $option.closest('.filter-optiongroup').parents('.filter-optiongroup').each(function() {
+                    var $ancestorLabel = $(this).children('.filter-option').children('label').first();
+                    var text = $ancestorLabel.text().trim();
+                    if (text) {
+                        pathParts.unshift(text);
+                    }
+                });
+                pathParts.push($label.text().trim());
+                updateCatalogSubtitle(pathParts.join(' / '));
+
                 applyFilters(true);
             });
         }
@@ -1374,6 +1417,10 @@ export const filters = (uniqueid, selectedfilters = []) => {
                     $categoryControl.find('.filter-option')
                         .removeClass('vitrina-node-selected vitrina-node-ancestor');
                 }
+
+                // Toggling the tri-state select-all always leaves no single
+                // node selected, so clear the heading subtitle.
+                updateCatalogSubtitle('');
 
                 refreshSelectAllUI();
                 applyFilters();
