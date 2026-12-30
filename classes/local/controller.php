@@ -852,7 +852,8 @@ class controller {
         }
 
         // When the active sort is date based, append the matching course date
-        // so the hover title reflects the same field used for ordering.
+        // so the hover title reflects the same field used for ordering. For
+        // every other sort, still append the course start date as a fallback.
         $datetitle = '';
         if ($sort !== null) {
             switch ($sort) {
@@ -873,6 +874,12 @@ class controller {
                 case 'timemodified':
                     $datetitle = get_string('coursetype_timemodified_title', 'block_vitrina',
                         userdate($course->timemodified, get_string('strftimedatetime', 'langconfig')));
+                    break;
+                default:
+                    // Non date-based sorts (default, alphabetically, code,
+                    // meetingstart) still show the course start date on hover.
+                    $datetitle = get_string('coursetype_startdate_title', 'block_vitrina',
+                        userdate($course->startdate, get_string('strftimedate', 'langconfig')));
                     break;
             }
         }
