@@ -814,7 +814,7 @@ class controller {
         try {
             $category = \core_course_category::get($course->category, IGNORE_MISSING, true);
             if ($category) {
-                $catname = $category->get_formatted_name();
+                $catname = $category->get_nested_name(false, ' \ ');
                 $categorytitle = get_string('coursetype_category_title', 'block_vitrina', $catname);
             }
         } catch (\moodle_exception $e) {
