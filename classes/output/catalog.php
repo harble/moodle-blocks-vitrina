@@ -238,10 +238,13 @@ class catalog implements renderable, templatable {
 
         $sortlabels = [
             'default' => get_string('sortdefault', 'block_vitrina'),
+            'timecreated' => get_string('sortbytimecreated', 'block_vitrina'),
+            'timemodified' => get_string('sortbytimemodified', 'block_vitrina'),
             'startdate' => get_string('sortbystartdate', 'block_vitrina'),
             'finishdate' => get_string('sortbyfinishdate', 'block_vitrina'),
             'alphabetically' => get_string('sortalphabetically', 'block_vitrina'),
             'code' => get_string('sortbycode', 'block_vitrina'),
+            'meetingstart' => get_string('sortbymeetingstart', 'block_vitrina'),
         ];
 
         $sortoptions = [];

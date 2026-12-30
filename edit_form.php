@@ -186,6 +186,8 @@ class block_vitrina_edit_form extends block_edit_form {
         // Sort by default.
         $sortOptions = [
             'default' => get_string('sortdefault', 'block_vitrina'),
+            'timecreated' => get_string('sortbytimecreated', 'block_vitrina'),
+            'timemodified' => get_string('sortbytimemodified', 'block_vitrina'),
             'startdate' => get_string('sortbystartdate', 'block_vitrina'),
             'finishdate' => get_string('sortbyfinishdate', 'block_vitrina'),
             'alphabetically' => get_string('sortalphabetically', 'block_vitrina'),

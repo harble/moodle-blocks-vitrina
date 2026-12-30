@@ -102,7 +102,7 @@ class controller {
     /**
      * @var array List of available sorts.
      */
-    public const COURSES_SORTS = ['default', 'alphabetically', 'startdate', 'finishdate', 'code', 'meetingstart'];
+    public const COURSES_SORTS = ['default', 'timecreated', 'timemodified', 'alphabetically', 'startdate', 'finishdate', 'code', 'meetingstart'];
 
     /**
      * @var array List of available types in custom fields to filter.
@@ -1639,6 +1639,12 @@ class controller {
                 } else {
                     $sortby = "c.sortorder $sortdirection";
                 }
+                break;
+            case 'timecreated':
+                $sortby = "c.timecreated $sortdirection";
+                break;
+            case 'timemodified':
+                $sortby = "c.timemodified $sortdirection";
                 break;
             default:
                 $sortby = "c.sortorder $sortdirection";
