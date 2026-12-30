@@ -201,10 +201,11 @@ class controller {
     /**
      * Process a specific course to be displayed.
      *
-     * @param object $course Course to be processed.
-     * @param bool   $large  True if load full information about the course.
+     * @param object      $course Course to be processed.
+     * @param bool        $large  True if load full information about the course.
+     * @param string|null $sort   Active sort key, used to append a matching date to the hover title.
      */
-    public static function course_preprocess($course, $large = false) {
+    public static function course_preprocess($course, $large = false, ?string $sort = null) {
         global $CFG, $DB, $PAGE, $USER;
 
         $isuserpremium = self::is_user_premium();
@@ -258,7 +259,7 @@ class controller {
         // Load course type (first dropdown-type configured custom field), if any.
         // Also resolves the course url and the course-detail menu flag from the
         // same customfield data (single query).
-        self::load_coursetype_for_course($course);
+        self::load_coursetype_for_course($course, $sort);
 
         $ratemanager = self::get_ratemanager();
         $ratingavailable = $ratemanager::rating_available();
@@ -702,10 +703,11 @@ class controller {
     /**
      * Load the course type information (based on the first configured dropdown custom field).
      *
-     * @param object $course Course object.
+     * @param object      $course Course object.
+     * @param string|null $sort   Active sort key, used to append a matching date to the hover title.
      * @return void
      */
-    protected static function load_coursetype_for_course(object $course): void {
+    protected static function load_coursetype_for_course(object $course, ?string $sort = null): void {
         // Resolve and cache the field used as course type.
         if (self::$coursetypefield === null) {
             $customfields = self::get_configuredcustomfields();
@@ -849,12 +851,41 @@ class controller {
             $codetitle = get_string('coursetype_code_title', 'block_vitrina', $codevalue);
         }
 
+        // When the active sort is date based, append the matching course date
+        // so the hover title reflects the same field used for ordering.
+        $datetitle = '';
+        if ($sort !== null) {
+            switch ($sort) {
+                case 'startdate':
+                    $datetitle = get_string('coursetype_startdate_title', 'block_vitrina',
+                        userdate($course->startdate, get_string('strftimedate', 'langconfig')));
+                    break;
+                case 'finishdate':
+                    $datevalue = empty($course->enddate)
+                        ? get_string('never')
+                        : userdate($course->enddate, get_string('strftimedate', 'langconfig'));
+                    $datetitle = get_string('coursetype_finishdate_title', 'block_vitrina', $datevalue);
+                    break;
+                case 'timecreated':
+                    $datetitle = get_string('coursetype_timecreated_title', 'block_vitrina',
+                        userdate($course->timecreated, get_string('strftimedatetime', 'langconfig')));
+                    break;
+                case 'timemodified':
+                    $datetitle = get_string('coursetype_timemodified_title', 'block_vitrina',
+                        userdate($course->timemodified, get_string('strftimedatetime', 'langconfig')));
+                    break;
+            }
+        }
+
         $fulltitle = $categorytitle;
         if ($tagstitle !== '') {
             $fulltitle = $fulltitle !== '' ? ($fulltitle . "\n" . $tagstitle) : $tagstitle;
         }
         if ($codetitle !== '') {
             $fulltitle = $fulltitle !== '' ? ($fulltitle . "\n" . $codetitle) : $codetitle;
+        }
+        if ($datetitle !== '') {
+            $fulltitle = $fulltitle !== '' ? ($fulltitle . "\n" . $datetitle) : $datetitle;
         }
 
         if ($livetag !== '') {

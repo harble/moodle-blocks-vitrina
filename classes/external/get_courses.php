@@ -243,7 +243,7 @@ class get_courses extends external_api {
         $renderer = $PAGE->get_renderer('block_vitrina');
 
         foreach ($courses as $course) {
-            \block_vitrina\local\controller::course_preprocess($course);
+            \block_vitrina\local\controller::course_preprocess($course, false, $sort);
 
             $renderedcourse = new \stdClass();
             $renderedcourse->id = $course->id;

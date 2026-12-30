@@ -219,6 +219,10 @@ $string['viewsicons'] = '视图图标';
 $string['coursetype_category_title'] = '课程类别：{$a}';
 $string['coursetype_tags_title'] = '课程标签：{$a}';
 $string['coursetype_code_title'] = '课程代码：{$a}';
+$string['coursetype_startdate_title'] = '开始日期：{$a}';
+$string['coursetype_finishdate_title'] = '结束日期：{$a}';
+$string['coursetype_timecreated_title'] = '创建时间：{$a}';
+$string['coursetype_timemodified_title'] = '修改时间：{$a}';
 $string['viewsicons_help'] = '为各视图选择要显示的图标，通常用于标签菜单。
 每行一个，格式：viewname=typo/icon，例如：greats=i/star。如果未指定，将使用默认图标。
 可用视图：default、recents、greats、premium。';
